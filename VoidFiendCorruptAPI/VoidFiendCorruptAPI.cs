@@ -23,10 +23,10 @@ namespace VoidFiendCorruptAPI
         public const string ModGuid = "com.brynzananas.voidfiendcorruptapi";
         public const string ModName = "Void Fiend Corrupt API";
         public const string ModVer = "1.0.0";
-        public static SkillDef corruptedPrimarySkill;
-        public static SkillDef corruptedSecondarySkill;
-        public static SkillDef corruptedUtilitySkill;
-        public static SkillDef corruptedSpecialSkill;
+        private static SkillDef corruptedPrimarySkill;
+        private static SkillDef corruptedSecondarySkill;
+        private static SkillDef corruptedUtilitySkill;
+        private static SkillDef corruptedSpecialSkill;
         private static Dictionary<SkillDef, SkillDef> uncorruptSkillToCorruptSkill = [];
         public void Awake()
         {
@@ -34,10 +34,6 @@ namespace VoidFiendCorruptAPI
             corruptedSecondarySkill = Addressables.LoadAssetAsync<SkillDef>("RoR2/DLC1/VoidSurvivor/FireCorruptDisk.asset").WaitForCompletion();
             corruptedUtilitySkill = Addressables.LoadAssetAsync<SkillDef>("RoR2/DLC1/VoidSurvivor/VoidBlinkDown.asset").WaitForCompletion();
             corruptedSpecialSkill = Addressables.LoadAssetAsync<SkillDef>("RoR2/DLC1/VoidSurvivor/CrushHealth.asset").WaitForCompletion();
-            //AddCorruptedSkillDef(Addressables.LoadAssetAsync<SkillDef>("RoR2/DLC1/VoidSurvivor/FireHandBeam.asset").WaitForCompletion(), corruptedSpecialSkill);
-            //AddCorruptedSkillDef(Addressables.LoadAssetAsync<SkillDef>("RoR2/DLC1/VoidSurvivor/ChargeMegaBlaster.asset").WaitForCompletion(), corruptedUtilitySkill);
-            //AddCorruptedSkillDef(Addressables.LoadAssetAsync<SkillDef>("RoR2/DLC1/VoidSurvivor/VoidBlinkUp.asset").WaitForCompletion(), corruptedSecondarySkill);
-            //AddCorruptedSkillDef(Addressables.LoadAssetAsync<SkillDef>("RoR2/DLC1/VoidSurvivor/CrushCorruption.asset").WaitForCompletion(), corruptedPrimarySkill);
             SetHooks();
         }
         public void Destroy()
@@ -136,7 +132,7 @@ namespace VoidFiendCorruptAPI
         /// </summary>
         /// <param name="originalSkillDef">Input SkillDef.</param>
         /// <param name="corruptedSkilldef">Output SKillDef on Corrupt.</param>
-        public void AddCorruptedSkillDef(SkillDef originalSkillDef, SkillDef corruptedSkilldef)
+        public static void AddCorruptedSkillDef(SkillDef originalSkillDef, SkillDef corruptedSkilldef)
         {
             if (!uncorruptSkillToCorruptSkill.ContainsKey(originalSkillDef)) uncorruptSkillToCorruptSkill.Add(originalSkillDef, corruptedSkilldef);
         }
