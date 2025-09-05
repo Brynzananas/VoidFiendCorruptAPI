@@ -131,10 +131,10 @@ namespace VoidFiendCorruptAPI
         /// Set an output SkillDef for input SkillDef on Void Fiend Corrupt
         /// </summary>
         /// <param name="originalSkillDef">Input SkillDef.</param>
-        /// <param name="corruptedSkilldef">Output SKillDef on Corrupt.</param>
-        public static void AddCorruptedSkillDef(SkillDef originalSkillDef, SkillDef corruptedSkilldef)
+        /// <param name="corruptedSkillDef">Output SKillDef on Corrupt.</param>
+        public static void AddCorruptedSkillDef(SkillDef originalSkillDef, SkillDef corruptedSkillDef)
         {
-            if (!uncorruptSkillToCorruptSkill.ContainsKey(originalSkillDef)) uncorruptSkillToCorruptSkill.Add(originalSkillDef, corruptedSkilldef);
+            if (!uncorruptSkillToCorruptSkill.ContainsKey(originalSkillDef)) uncorruptSkillToCorruptSkill.Add(originalSkillDef, corruptedSkillDef);
         }
     }
 }
